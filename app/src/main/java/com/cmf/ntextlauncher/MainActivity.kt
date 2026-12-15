@@ -4166,10 +4166,16 @@ fun NTextLauncherApp(
                             .fillMaxWidth()
                             .windowInsetsPadding(WindowInsets.statusBars)
                             .windowInsetsPadding(WindowInsets.displayCutout.only(WindowInsetsSides.Top))
-                            .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 2.dp)
-                            .border(1.dp, Color(0xFF404040), NocturnaaShapes.M)
-                            .background(Color(0xFF0A0A0A), NocturnaaShapes.M)
-                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                            .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 6.dp)
+                            .neoBrutalistBox(
+                                fillColor = Color.Black,
+                                borderColor = Color.White,
+                                shadowColor = accentColor,
+                                borderWidth = 2.dp,
+                                shadowOffsetX = 4.dp,
+                                shadowOffsetY = 4.dp
+                            )
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -5041,8 +5047,14 @@ fun NTextLauncherApp(
                         modifier = Modifier
                             .fillMaxWidth()
                             .iosPopupWindowLayer(progress = appMenuProgress, initialScale = 0.80f)
-                            .border(1.dp, Color(0x26FFFFFF), appModalShape)
-                            .background(Color.Black, appModalShape)
+                            .neoBrutalistBox(
+                                fillColor = Color.Black,
+                                borderColor = Color.White,
+                                shadowColor = accentColor,
+                                borderWidth = 2.5.dp,
+                                shadowOffsetX = 5.dp,
+                                shadowOffsetY = 5.dp
+                            )
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null
@@ -5167,8 +5179,14 @@ fun NTextLauncherApp(
                         modifier = Modifier
                             .fillMaxWidth()
                             .iosPopupWindowLayer(progress = noSpaceProgress, initialScale = 0.80f)
-                            .border(1.dp, Color(0x26FFFFFF), alertShape)
-                            .background(Color.Black, alertShape)
+                            .neoBrutalistBox(
+                                fillColor = Color.Black,
+                                borderColor = Color.White,
+                                shadowColor = accentColor,
+                                borderWidth = 2.5.dp,
+                                shadowOffsetX = 5.dp,
+                                shadowOffsetY = 5.dp
+                            )
                             .clickable(
                                 interactionSource = remember { MutableInteractionSource() },
                                 indication = null
@@ -5357,9 +5375,14 @@ fun HomeActionsBottomSheet(
                     val totalTravelPx = cardHeightPx + bottomExtraMarginPx
                     translationY = slideOffsetFracAnim.value * totalTravelPx
                 }
-                .clip(cardShape)
-                .border(onePxDp, Color.White.copy(alpha = 0.07f), cardShape)
-                .background(Color(0xFF080808), cardShape)
+                .neoBrutalistBox(
+                    fillColor = Color.Black,
+                    borderColor = Color.White,
+                    shadowColor = accentColor,
+                    borderWidth = 2.5.dp,
+                    shadowOffsetX = 5.dp,
+                    shadowOffsetY = 5.dp
+                )
                 .pointerInput(Unit) {
                     // Consume any stray taps on the card background so they never reach the scrim
                     detectTapGestures(onTap = {})
@@ -5433,26 +5456,43 @@ fun HomeActionsBottomSheet(
                         )
                     }
             ) {
-                // Drag handle: 40dp wide, 4dp tall, fully rounded, white at 25%, 10dp below card top edge (via parent top=10.dp)
+                // Solid Neo-Brutalist mechanical drag bar
                 Box(
                     modifier = Modifier
                         .align(Alignment.CenterHorizontally)
-                        .width(40.dp)
+                        .width(48.dp)
                         .height(4.dp)
-                        .background(Color.White.copy(alpha = 0.25f), NocturnaaShapes.XS)
+                        .background(Color.White, NocturnaaShapes.XS)
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(10.dp))
 
-                // Title "Actions" under the handle, left-aligned, 18sp, white
-                Text(
-                    text = "Actions",
-                    color = Color.White,
-                    fontSize = 18.sp,
-                    fontFamily = centralFont,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.padding(start = 4.dp, bottom = 10.dp)
-                )
+                // Inverted monochrome Neo-Brutalist header strip
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 12.dp)
+                        .background(Color.White, NocturnaaShapes.S)
+                        .padding(horizontal = 10.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "// ACTIONS",
+                        color = Color.Black,
+                        fontSize = 14.sp,
+                        fontFamily = centralFont,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.2.sp
+                    )
+                    Text(
+                        text = "[MENU]",
+                        color = Color.Black,
+                        fontSize = 10.sp,
+                        fontFamily = centralFont,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
             // Top row: two large tiles of equal width with an 8dp gap, each at least 112dp tall
@@ -5575,23 +5615,29 @@ private fun ActionsLargeTile(
             .semantics(mergeDescendants = true) {
                 contentDescription = "$label. $caption"
             }
-            .clip(tileShape)
-            .border(onePxDp, Color.White.copy(alpha = 0.07f), tileShape)
-            .background(if (isPressed) Color(0xFF191919) else Color(0xFF111111), tileShape)
+            .neoBrutalistBox(
+                fillColor = if (isPressed) Color(0xFF141414) else Color.Black,
+                borderColor = if (isActive) accentColor else Color.White,
+                shadowColor = if (isActive) accentColor else Color(0xFF3A3A3A),
+                borderWidth = 2.dp,
+                shadowOffsetX = 3.dp,
+                shadowOffsetY = 3.dp
+            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick
             )
-            .padding(14.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.Start
     ) {
-        // 44dp rounded-square icon container (14dp radius) with 24dp vector line icon centered
+        // Sharp Neo-Brutalist bordered square icon block
         Box(
             modifier = Modifier
-                .size(44.dp)
-                .background(iconContainerColor, iconBoxShape),
+                .size(42.dp)
+                .background(if (isActive) accentColor else Color.Black, iconBoxShape)
+                .border(2.dp, if (isActive) Color.White else accentColor, iconBoxShape),
             contentAlignment = Alignment.Center
         ) {
             Canvas(modifier = Modifier.size(24.dp)) {
@@ -5660,22 +5706,28 @@ private fun ActionsSlimTile(
             .semantics(mergeDescendants = true) {
                 contentDescription = label
             }
-            .clip(tileShape)
-            .border(onePxDp, Color.White.copy(alpha = 0.07f), tileShape)
-            .background(if (isPressed) Color(0xFF191919) else Color(0xFF111111), tileShape)
+            .neoBrutalistBox(
+                fillColor = if (isPressed) Color(0xFF141414) else Color.Black,
+                borderColor = Color.White,
+                shadowColor = Color(0xFF3A3A3A),
+                borderWidth = 2.dp,
+                shadowOffsetX = 3.dp,
+                shadowOffsetY = 3.dp
+            )
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick
             )
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .padding(horizontal = 10.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        // 36dp rounded-square icon container (12dp radius) with 20dp vector line icon centered
+        // Sharp Neo-Brutalist square icon block
         Box(
             modifier = Modifier
-                .size(36.dp)
-                .background(accentColor.copy(alpha = 0.16f), iconBoxShape),
+                .size(34.dp)
+                .background(Color.Black, iconBoxShape)
+                .border(1.5.dp, accentColor, iconBoxShape),
             contentAlignment = Alignment.Center
         ) {
             Canvas(modifier = Modifier.size(20.dp)) {
@@ -5884,12 +5936,19 @@ fun RetroBatteryProgressBar(
                 for (i in 0 until totalCells) {
                     val cx0 = i * (cellW + gap)
                     val isLit = i < litCells
-                    drawRoundRect(
-                        color = if (isLit) activeColor else activeColor.copy(alpha = 0.14f),
+                    drawRect(
+                        color = if (isLit) activeColor else Color.Black,
                         topLeft = Offset(cx0, 0f),
-                        size = Size(cellW, h),
-                        cornerRadius = CornerRadius(2.dp.toPx(), 2.dp.toPx())
+                        size = Size(cellW, h)
                     )
+                    if (!isLit) {
+                        drawRect(
+                            color = activeColor.copy(alpha = 0.35f),
+                            topLeft = Offset(cx0, 0f),
+                            size = Size(cellW, h),
+                            style = Stroke(width = 1.dp.toPx())
+                        )
+                    }
                 }
             }
 
@@ -5935,22 +5994,18 @@ fun RetroBatteryProgressBar(
             }
 
             else -> {
-                val r = h * 0.5f
-                drawRoundRect(
-                    color = Color(0xFF141414),
-                    size = Size(w, h),
-                    cornerRadius = CornerRadius(r, r)
+                drawRect(
+                    color = Color.Black,
+                    size = Size(w, h)
                 )
-                drawRoundRect(
-                    color = activeColor.copy(alpha = 0.35f),
-                    size = Size(w, h),
-                    cornerRadius = CornerRadius(r, r),
-                    style = Stroke(width = 1.dp.toPx())
-                )
-                drawRoundRect(
+                drawRect(
                     color = activeColor,
-                    size = Size((w * frac).coerceAtLeast(h), h),
-                    cornerRadius = CornerRadius(r, r)
+                    size = Size((w * frac).coerceAtLeast(4.dp.toPx()), h)
+                )
+                drawRect(
+                    color = Color.White,
+                    size = Size(w, h),
+                    style = Stroke(width = 1.5.dp.toPx())
                 )
             }
         }
@@ -6143,11 +6198,16 @@ fun HomeScreenView(
                     )
                     .then(
                         if (editMode) {
-                            val outerEditShape = NocturnaaShapes.M
                             Modifier
-                                .border(1.dp, Color(0xFF383838), outerEditShape)
-                                .background(Color(0xFF0A0A0A), outerEditShape)
-                                .padding(8.dp)
+                                .neoBrutalistBox(
+                                    fillColor = Color.Black,
+                                    borderColor = Color.White,
+                                    shadowColor = accentColor,
+                                    borderWidth = 2.dp,
+                                    shadowOffsetX = 4.dp,
+                                    shadowOffsetY = 4.dp
+                                )
+                                .padding(10.dp)
                         } else if (widgetId != "pinned_apps") {
                             Modifier.combinedClickable(
                                 interactionSource = remember { MutableInteractionSource() },
@@ -6232,21 +6292,22 @@ fun HomeScreenView(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .then(
-                                        if (wStyle == "cyber_hud") {
-                                            Modifier
-                                                .border(1.dp, accentColor.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
-                                                .background(Color(0xFF060606), RoundedCornerShape(6.dp))
-                                                .padding(8.dp)
-                                        } else Modifier
+                                    .neoBrutalistBox(
+                                        fillColor = Color.Black,
+                                        borderColor = if (wStyle == "80s_retro" || wStyle == "cyber_hud") accentColor else Color.White,
+                                        shadowColor = if (wStyle == "80s_retro") accentColor.copy(alpha = 0.45f) else NocturnaaBrutalist.ShadowDefault,
+                                        borderWidth = 2.dp,
+                                        shadowOffsetX = 4.dp,
+                                        shadowOffsetY = 4.dp
                                     )
                                     .combinedClickable(
                                         interactionSource = remember { MutableInteractionSource() },
                                         indication = null,
                                         onClick = { onOpenClockApp() },
                                         onLongClick = { onLongPressHome() }
-                                    ),
-                                verticalArrangement = Arrangement.spacedBy(5.dp)
+                                    )
+                                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                                verticalArrangement = Arrangement.spacedBy(6.dp)
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -6397,10 +6458,22 @@ fun HomeScreenView(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(globeHeight)
-                                    .graphicsLayer()
-                                    .clipToBounds(),
-                                contentAlignment = Alignment.Center
+                                    .neoBrutalistBox(
+                                        fillColor = Color.Black,
+                                        borderColor = if (wStyle == "80s_retro" || wStyle == "cyber_hud") accentColor else Color.White,
+                                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                        borderWidth = 2.dp,
+                                        shadowOffsetX = 4.dp,
+                                        shadowOffsetY = 4.dp
+                                    )
                             ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .graphicsLayer()
+                                        .clipToBounds(),
+                                    contentAlignment = Alignment.Center
+                                ) {
                                 RetroFuturisticGlobeView(
                                     globeTheme = effectiveGlobeThemeForWidget,
                                     globeWireframeColor = effectiveGlobeColorForWidget,
@@ -6414,6 +6487,7 @@ fun HomeScreenView(
                                     onInteractionModeChanged = onGlobeInteractionChanged,
                                     onTick = onWaveTick
                                 )
+                                }
                             }
                         }
                         "pinned_apps" -> {
@@ -6515,8 +6589,8 @@ private fun HomeWidgetEditHeader(
                                             fontFamily = selectedFont,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier
-                                                .border(1.dp, Color(0xFF333333), editBtnShape)
-                                                .background(Color(0xFF141414), editBtnShape)
+                                                .border(1.5.dp, Color.White, editBtnShape)
+                                                .background(Color.Black, editBtnShape)
                                                 .clickable { onMoveWidget(widgetId, -1) }
                                                 .padding(horizontal = 7.dp, vertical = 3.dp)
                                         )
@@ -6529,8 +6603,8 @@ private fun HomeWidgetEditHeader(
                                             fontFamily = selectedFont,
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier
-                                                .border(1.dp, Color(0xFF333333), editBtnShape)
-                                                .background(Color(0xFF141414), editBtnShape)
+                                                .border(1.5.dp, Color.White, editBtnShape)
+                                                .background(Color.Black, editBtnShape)
                                                 .clickable { onMoveWidget(widgetId, 1) }
                                                 .padding(horizontal = 7.dp, vertical = 3.dp)
                                         )
@@ -6545,12 +6619,12 @@ private fun HomeWidgetEditHeader(
                                             fontWeight = FontWeight.Bold,
                                             modifier = Modifier
                                                 .border(
-                                                    1.dp,
-                                                    if (isSz) accentColor else Color(0xFF2E2E2E),
+                                                    1.5.dp,
+                                                    if (isSz) Color.White else Color(0xFF555555),
                                                     editBtnShape
                                                 )
                                                 .background(
-                                                    if (isSz) accentColor else Color(0xFF151515),
+                                                    if (isSz) accentColor else Color.Black,
                                                     editBtnShape
                                                 )
                                                 .clickable { onSetWidgetSize(widgetId, szId) }
@@ -6566,8 +6640,8 @@ private fun HomeWidgetEditHeader(
                                     fontFamily = selectedFont,
                                     fontWeight = FontWeight.Bold,
                                     modifier = Modifier
-                                        .border(1.dp, Color(0xFFEF4444).copy(alpha = 0.5f), editBtnShape)
-                                        .background(Color(0xFF1A0808), editBtnShape)
+                                        .border(1.5.dp, Color(0xFFEF4444), editBtnShape)
+                                        .background(Color.Black, editBtnShape)
                                         .clickable { onRemoveWidget(widgetId) }
                                         .padding(horizontal = 7.dp, vertical = 2.dp)
                                 )
@@ -6579,13 +6653,13 @@ private fun HomeWidgetEditHeader(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .border(
-                                        1.dp,
-                                        Color(0xFF262626),
+                                        1.5.dp,
+                                        Color(0xFF4A4A4A),
                                         editBoxShape
                                     )
-                                    .background(Color(0xFF101010), editBoxShape)
-                                    .padding(horizontal = 8.dp, vertical = 5.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                                    .background(Color.Black, editBoxShape)
+                                    .padding(horizontal = 8.dp, vertical = 6.dp),
+                                verticalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 Text(
                                     text = "STYLE",
@@ -6610,12 +6684,12 @@ private fun HomeWidgetEditHeader(
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .border(
-                                                    1.dp,
-                                                    if (isSt) accentColor else Color(0xFF282828),
+                                                    1.5.dp,
+                                                    if (isSt) Color.White else Color(0xFF4D4D4D),
                                                     editBtnShape
                                                 )
                                                 .background(
-                                                    if (isSt) accentColor else Color(0xFF151515),
+                                                    if (isSt) accentColor else Color.Black,
                                                     editBtnShape
                                                 )
                                                 .clickable { onSetWidgetStyle(widgetId, stId) }
@@ -6631,13 +6705,13 @@ private fun HomeWidgetEditHeader(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .border(
-                                            1.dp,
-                                            Color(0xFF262626),
+                                            1.5.dp,
+                                            Color(0xFF4A4A4A),
                                             editBoxShape
                                         )
-                                        .background(Color(0xFF101010), editBoxShape)
-                                        .padding(horizontal = 8.dp, vertical = 5.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                        .background(Color.Black, editBoxShape)
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(5.dp)
                                 ) {
                                     Text(
                                         text = "BATTERY BAR STYLE",
@@ -6922,12 +6996,21 @@ private fun HomeClockWidgetContent(
                                 Column(
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .neoBrutalistBox(
+                                            fillColor = Color.Black,
+                                            borderColor = accentColor,
+                                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                            borderWidth = 2.dp,
+                                            shadowOffsetX = 4.dp,
+                                            shadowOffsetY = 4.dp
+                                        )
                                         .combinedClickable(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null,
                                             onClick = { onOpenClockApp() },
                                             onLongClick = { onLongPressHome() }
-                                        ),
+                                        )
+                                        .padding(horizontal = 12.dp, vertical = 10.dp),
                                     verticalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     Row(
@@ -6964,8 +7047,14 @@ private fun HomeClockWidgetContent(
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .border(1.dp, accentColor.copy(alpha = 0.55f), RoundedCornerShape(8.dp))
-                                        .background(Color(0xFF060606), RoundedCornerShape(8.dp))
+                                        .neoBrutalistBox(
+                                            fillColor = Color.Black,
+                                            borderColor = accentColor,
+                                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                            borderWidth = 2.dp,
+                                            shadowOffsetX = 4.dp,
+                                            shadowOffsetY = 4.dp
+                                        )
                                         .combinedClickable(
                                             interactionSource = remember { MutableInteractionSource() },
                                             indication = null,
@@ -7038,7 +7127,17 @@ private fun HomeClockWidgetContent(
                                 }
                             } else {
                                 Column(
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .neoBrutalistBox(
+                                            fillColor = Color.Black,
+                                            borderColor = Color.White,
+                                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                            borderWidth = 2.dp,
+                                            shadowOffsetX = 4.dp,
+                                            shadowOffsetY = 4.dp
+                                        )
+                                        .padding(horizontal = 14.dp, vertical = 10.dp),
                                     horizontalAlignment = horizontalAlign
                                 ) {
                                     when (sizeMode) {
@@ -7347,9 +7446,15 @@ private fun HomeUtilityWidgetContent(
                                                 onClick = { onToggleTorch() },
                                                 onLongClick = { onLongPressHome() }
                                             )
-                                            .border(1.2.dp, accentColor, RoundedCornerShape(2.dp))
-                                            .background(Color(0xFF040804), RoundedCornerShape(2.dp))
-                                            .padding(horizontal = 10.dp, vertical = padV),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = padV + 2.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
@@ -7379,9 +7484,15 @@ private fun HomeUtilityWidgetContent(
                                                 onClick = { onToggleTorch() },
                                                 onLongClick = { onLongPressHome() }
                                             )
-                                            .border(1.dp, if (torchEnabled) accentColor else Color(0xFF2E2E2E), RoundedCornerShape(4.dp))
-                                            .background(Color(0xFF080808), RoundedCornerShape(4.dp))
-                                            .padding(horizontal = 12.dp, vertical = padV),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = if (torchEnabled) accentColor else Color.White,
+                                                shadowColor = if (torchEnabled) accentColor else NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = padV + 2.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
@@ -7411,9 +7522,15 @@ private fun HomeUtilityWidgetContent(
                                                 onClick = { onToggleTorch() },
                                                 onLongClick = { onLongPressHome() }
                                             )
-                                            .border(1.dp, if (torchEnabled) accentColor else Color(0xFF242424), RoundedCornerShape(8.dp))
-                                            .background(if (torchEnabled) accentColor.copy(alpha = 0.12f) else Color(0xFF060606), RoundedCornerShape(8.dp))
-                                            .padding(horizontal = 12.dp, vertical = padV),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = if (torchEnabled) accentColor else Color.White,
+                                                shadowColor = if (torchEnabled) accentColor else NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = padV + 2.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
@@ -7452,9 +7569,15 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.2.dp, accentColor, RoundedCornerShape(2.dp))
-                                            .background(Color(0xFF040804), RoundedCornerShape(2.dp))
-                                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
                                         verticalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         Row(
@@ -7504,9 +7627,15 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, Color(0xFF2E2E2E), RoundedCornerShape(6.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
                                         verticalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         Row(
@@ -7555,14 +7684,20 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, Color(0xFF222222), RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(8.dp))
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = Color.White,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
                                             .padding(
                                                 horizontal = 12.dp,
                                                 vertical = when (sizeMode) {
-                                                    "compact" -> 5.dp
-                                                    "large" -> 10.dp
-                                                    else -> 7.dp
+                                                    "compact" -> 7.dp
+                                                    "large" -> 11.dp
+                                                    else -> 9.dp
                                                 }
                                             )
                                     ) {
@@ -7593,27 +7728,29 @@ private fun HomeUtilityWidgetContent(
                                                 Box(
                                                     modifier = Modifier
                                                         .weight(1f)
-                                                        .height(if (sizeMode == "large") 6.dp else 4.dp)
-                                                        .background(Color(0xFF141414), RoundedCornerShape(999.dp))
+                                                        .height(if (sizeMode == "large") 8.dp else 6.dp)
+                                                        .border(1.dp, Color.White, NocturnaaShapes.XS)
+                                                        .background(Color.Black, NocturnaaShapes.XS)
                                                 ) {
                                                     Box(
                                                         modifier = Modifier
                                                             .fillMaxHeight()
                                                             .fillMaxWidth(ramUsageFraction.coerceIn(0.05f, 1f))
-                                                            .background(accentColor, RoundedCornerShape(999.dp))
+                                                            .background(accentColor, NocturnaaShapes.XS)
                                                     )
                                                 }
                                                 Box(
                                                     modifier = Modifier
                                                         .weight(1f)
-                                                        .height(if (sizeMode == "large") 6.dp else 4.dp)
-                                                        .background(Color(0xFF141414), RoundedCornerShape(999.dp))
+                                                        .height(if (sizeMode == "large") 8.dp else 6.dp)
+                                                        .border(1.dp, Color(0xFF8A8A8A), NocturnaaShapes.XS)
+                                                        .background(Color.Black, NocturnaaShapes.XS)
                                                 ) {
                                                     Box(
                                                         modifier = Modifier
                                                             .fillMaxHeight()
                                                             .fillMaxWidth(storageUsageFraction.coerceIn(0.05f, 1f))
-                                                            .background(Color(0xFF555555), RoundedCornerShape(999.dp))
+                                                            .background(Color.White, NocturnaaShapes.XS)
                                                     )
                                                 }
                                             }
@@ -7628,9 +7765,15 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.2.dp, accentColor, RoundedCornerShape(2.dp))
-                                            .background(Color(0xFF040804), RoundedCornerShape(2.dp))
-                                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
                                         verticalArrangement = Arrangement.spacedBy(3.dp)
                                     ) {
                                         Text(
@@ -7653,9 +7796,15 @@ private fun HomeUtilityWidgetContent(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, Color(0xFF282828), RoundedCornerShape(6.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
@@ -7671,14 +7820,20 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, Color(0xFF1E1E1E), RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(8.dp))
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = Color.White,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
                                             .padding(
                                                 horizontal = 12.dp,
                                                 vertical = when (sizeMode) {
-                                                    "compact" -> 5.dp
-                                                    "large" -> 10.dp
-                                                    else -> 7.dp
+                                                    "compact" -> 7.dp
+                                                    "large" -> 11.dp
+                                                    else -> 9.dp
                                                 }
                                             )
                                     ) {
@@ -7702,10 +7857,16 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.2.dp, accentColor, RoundedCornerShape(2.dp))
-                                            .background(Color(0xFF040804), RoundedCornerShape(2.dp))
-                                            .padding(horizontal = 10.dp, vertical = 7.dp),
-                                        verticalArrangement = Arrangement.spacedBy(5.dp)
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                                        verticalArrangement = Arrangement.spacedBy(6.dp)
                                     ) {
                                         Row(
                                             modifier = Modifier.fillMaxWidth(),
@@ -7746,9 +7907,15 @@ private fun HomeUtilityWidgetContent(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, accentColor.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 12.dp, vertical = 8.dp),
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
@@ -7778,14 +7945,20 @@ private fun HomeUtilityWidgetContent(
                                     Row(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, Color(0xFF262626), RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(8.dp))
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = if (zenActive) accentColor else Color.White,
+                                                shadowColor = if (zenActive) accentColor else NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
                                             .padding(
                                                 horizontal = 12.dp,
                                                 vertical = when (sizeMode) {
-                                                    "compact" -> 5.dp
-                                                    "large" -> 10.dp
-                                                    else -> 7.dp
+                                                    "compact" -> 7.dp
+                                                    "large" -> 11.dp
+                                                    else -> 9.dp
                                                 }
                                             ),
                                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -7794,22 +7967,26 @@ private fun HomeUtilityWidgetContent(
                                         Text(
                                             text = "$mm:$ss",
                                             color = Color.White,
-                                            fontSize = if (sizeMode == "large") 15.sp else 12.sp,
+                                            fontSize = if (sizeMode == "large") 15.sp else 13.sp,
                                             fontFamily = wFontFamily,
                                             fontWeight = FontWeight.Bold
                                         )
                                         Text(
                                             text = if (zenActive) "STOP" else "START",
-                                            color = accentColor,
+                                            color = Color.Black,
                                             fontSize = 10.sp,
                                             fontFamily = wFontFamily,
                                             fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.combinedClickable(
-                                                interactionSource = remember { MutableInteractionSource() },
-                                                indication = null,
-                                                onClick = { onToggleZen() },
-                                                onLongClick = { onLongPressHome() }
-                                            )
+                                            modifier = Modifier
+                                                .background(if (zenActive) accentColor else Color.White, NocturnaaShapes.S)
+                                                .border(1.5.dp, Color.White, NocturnaaShapes.S)
+                                                .combinedClickable(
+                                                    interactionSource = remember { MutableInteractionSource() },
+                                                    indication = null,
+                                                    onClick = { onToggleZen() },
+                                                    onLongClick = { onLongPressHome() }
+                                                )
+                                                .padding(horizontal = 10.dp, vertical = 3.dp)
                                         )
                                     }
                                 }
@@ -7821,10 +7998,16 @@ private fun HomeUtilityWidgetContent(
                                     Column(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.2.dp, accentColor, RoundedCornerShape(2.dp))
-                                            .background(Color(0xFF040804), RoundedCornerShape(2.dp))
-                                            .padding(horizontal = 10.dp, vertical = 7.dp),
-                                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                                        verticalArrangement = Arrangement.spacedBy(3.dp)
                                     ) {
                                         Text(
                                             text = "A:> TERM.BUF [64K RAM]",
@@ -7846,9 +8029,15 @@ private fun HomeUtilityWidgetContent(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, accentColor.copy(alpha = 0.45f), RoundedCornerShape(6.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(6.dp))
-                                            .padding(horizontal = 12.dp, vertical = 8.dp)
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = accentColor,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
+                                            .padding(horizontal = 12.dp, vertical = 9.dp)
                                     ) {
                                         Text(
                                             text = "[MEMO // LOG]: $quickNote",
@@ -7863,14 +8052,20 @@ private fun HomeUtilityWidgetContent(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .border(1.dp, Color(0xFF1F1F1F), RoundedCornerShape(8.dp))
-                                            .background(Color(0xFF060606), RoundedCornerShape(8.dp))
+                                            .neoBrutalistBox(
+                                                fillColor = Color.Black,
+                                                borderColor = Color.White,
+                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                borderWidth = 2.dp,
+                                                shadowOffsetX = 4.dp,
+                                                shadowOffsetY = 4.dp
+                                            )
                                             .padding(
                                                 horizontal = 12.dp,
                                                 vertical = when (sizeMode) {
-                                                    "compact" -> 5.dp
-                                                    "large" -> 10.dp
-                                                    else -> 7.dp
+                                                    "compact" -> 7.dp
+                                                    "large" -> 11.dp
+                                                    else -> 9.dp
                                                 }
                                             )
                                     ) {
@@ -7914,7 +8109,15 @@ private fun HomePinnedAppsWidgetContent(
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(bottom = 2.dp),
+                                    .neoBrutalistBox(
+                                        fillColor = Color.Black,
+                                        borderColor = Color.White,
+                                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                        borderWidth = 2.dp,
+                                        shadowOffsetX = 4.dp,
+                                        shadowOffsetY = 4.dp
+                                    )
+                                    .padding(horizontal = 14.dp, vertical = 10.dp),
                                 contentAlignment = Alignment.BottomStart
                             ) {
                                 val waveRadiusRows = 2.25f
@@ -8069,7 +8272,7 @@ private fun HomePinnedAppsWidgetContent(
 
                                                 // In Edit Mode: Customize sequence of pinned apps via ↑ / ↓ buttons (when enabled in settings) + unpin (×)
                                                 if (editMode) {
-                                                    val pinBtnShape = RoundedCornerShape(4.dp)
+                                                    val pinBtnShape = NocturnaaShapes.S
                                                     Row(
                                                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                                                         verticalAlignment = Alignment.CenterVertically
@@ -8790,8 +8993,8 @@ fun GlobeAxisControlRow(
             fontFamily = fontFamily,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
-                .border(1.dp, Color(0xFF303030), btnShape)
-                .background(Color(0xFF181818), btnShape)
+                .border(1.5.dp, Color.White, btnShape)
+                .background(Color.Black, btnShape)
                 .clickable { currentOnChange((degreeValue - stepDeg).coerceIn(minDeg, maxDeg)) }
                 .padding(horizontal = 6.dp, vertical = 2.dp)
         )
@@ -8820,9 +9023,9 @@ fun GlobeAxisControlRow(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(6.dp)
-                    .border(1.dp, Color(0xFF2E2E2E), trackShape)
-                    .background(Color(0xFF161616), trackShape)
+                    .height(8.dp)
+                    .border(1.5.dp, Color.White, trackShape)
+                    .background(Color.Black, trackShape)
             ) {
                 Box(
                     modifier = Modifier
@@ -10013,28 +10216,36 @@ fun AppDrawerView(
             .padding(start = 20.dp, top = 10.dp, bottom = 10.dp)
     ) {
         Column(modifier = Modifier.fillMaxSize()) {
-            val searchShape = NocturnaaShapes.S
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(end = 20.dp)
-                    .border(width = 1.dp, color = Color(0xFF242424), shape = searchShape)
-                    .background(Color(0xFF0A0A0A), searchShape)
+                    .padding(end = 20.dp, bottom = 4.dp)
+                    .neoBrutalistBox(
+                        fillColor = Color.Black,
+                        borderColor = Color.White,
+                        shadowColor = drawerAccent,
+                        borderWidth = 2.dp,
+                        shadowOffsetX = 4.dp,
+                        shadowOffsetY = 4.dp
+                    )
             ) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 11.dp),
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "/ ",
-                        color = drawerAccent,
-                        fontSize = 15.sp,
+                        text = "/>",
+                        color = Color.Black,
+                        fontSize = 12.sp,
                         fontFamily = lomoFontFamily,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier
+                            .background(drawerAccent, NocturnaaShapes.S)
+                            .padding(horizontal = 6.dp, vertical = 2.dp)
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(10.dp))
                     BasicTextField(
                         value = query,
                         onValueChange = {
@@ -10082,22 +10293,7 @@ fun AppDrawerView(
                         )
                     }
                 }
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .padding(horizontal = 20.dp)
-                        .height(1.dp)
-                        .background(
-                            Brush.horizontalGradient(
-                                colors = listOf(
-                                    Color.Transparent,
-                                    drawerAccent.copy(alpha = 0.85f),
-                                    Color.Transparent
-                                )
-                            )
-                        )
-                )
+
             }
 
             Spacer(modifier = Modifier.height(10.dp))
@@ -10129,17 +10325,29 @@ fun AppDrawerView(
                                 ) {
                                     Text(
                                         text = item.letter.toString(),
-                                        color = Color.White,
+                                        color = Color.Black,
                                         fontSize = headerFontSp,
                                         fontFamily = lomoFontFamily,
-                                        fontWeight = FontWeight.Bold
+                                        fontWeight = FontWeight.Bold,
+                                        textAlign = TextAlign.Center,
+                                        modifier = Modifier
+                                            .widthIn(min = 28.dp)
+                                            .neoBrutalistBox(
+                                                fillColor = Color.White,
+                                                borderColor = Color.White,
+                                                shadowColor = drawerAccent,
+                                                borderWidth = 1.5.dp,
+                                                shadowOffsetX = 2.dp,
+                                                shadowOffsetY = 2.dp
+                                            )
+                                            .padding(horizontal = 6.dp, vertical = 2.dp)
                                     )
-                                    Spacer(modifier = Modifier.width(12.dp))
+                                    Spacer(modifier = Modifier.width(10.dp))
                                     Box(
                                         modifier = Modifier
                                             .weight(1f)
-                                            .height(1.dp)
-                                            .background(Color(0x24FFFFFF))
+                                            .height(2.dp)
+                                            .background(Color(0xFF333333))
                                     )
                                 }
                             }
@@ -10432,12 +10640,17 @@ private fun AlphabetScrubberRail(
             val barCenterY = padPx + (bPos + 0.5f) * slotH
             val barTopY = (barCenterY - barH * 0.5f).coerceIn(0f, (h - barH).coerceAtLeast(0f))
 
-            val barCornerPx = NocturnaaShapes.XS_DP.toPx()
-            drawRoundRect(
+            // Neo-Brutalist razor-sharp indicator block with crisp hard offset shadow
+            val shPx = 1.5.dp.toPx()
+            drawRect(
+                color = Color.White,
+                topLeft = Offset(barX + shPx, barTopY + shPx),
+                size = Size(barW, barH)
+            )
+            drawRect(
                 color = accentColor,
                 topLeft = Offset(barX, barTopY),
-                size = Size(barW, barH),
-                cornerRadius = CornerRadius(barCornerPx, barCornerPx)
+                size = Size(barW, barH)
             )
         }
 
@@ -10557,18 +10770,53 @@ private fun AlphabetScrubberRail(
 // - NO non-widget UI element uses a corner radius larger than 6.dp!
 // ============================================================================
 object NocturnaaShapes {
-    val XS_DP = 2.dp
-    val SWATCH_DP = 3.dp
-    val S_DP = 4.dp
-    val TOGGLE_TRACK_DP = 5.dp
-    val M_DP = 6.dp
+    val XS_DP = 0.dp
+    val SWATCH_DP = 0.dp
+    val S_DP = 0.dp
+    val TOGGLE_TRACK_DP = 0.dp
+    val M_DP = 0.dp
 
-    val XS = RoundedCornerShape(2.dp)
-    val SWATCH = RoundedCornerShape(3.dp)
-    val S = RoundedCornerShape(4.dp)
-    val TOGGLE_TRACK = RoundedCornerShape(5.dp)
-    val M = RoundedCornerShape(6.dp)
+    val XS = RoundedCornerShape(0.dp)
+    val SWATCH = RoundedCornerShape(0.dp)
+    val S = RoundedCornerShape(0.dp)
+    val TOGGLE_TRACK = RoundedCornerShape(0.dp)
+    val M = RoundedCornerShape(0.dp)
 }
+
+object NocturnaaBrutalist {
+    val AmoledBlack = Color(0xFF000000)
+    val SurfaceDark = Color(0xFF060606)
+    val SurfaceElevated = Color(0xFF0E0E0E)
+    val BorderWhite = Color(0xFFFFFFFF)
+    val BorderHigh = Color(0xFFE0E0E0)
+    val BorderMid = Color(0xFF525252)
+    val BorderDim = Color(0xFF2E2E2E)
+    val ShadowMuted = Color(0xFF2B2B2B)
+    val ShadowSteel = Color(0xFF3D3D3D)
+    val ShadowWhite = Color(0xFFFFFFFF)
+}
+
+fun Modifier.neoBrutalistBox(
+    fillColor: Color = NocturnaaBrutalist.AmoledBlack,
+    borderColor: Color = NocturnaaBrutalist.BorderWhite,
+    shadowColor: Color = NocturnaaBrutalist.ShadowSteel,
+    borderWidth: androidx.compose.ui.unit.Dp = 2.dp,
+    shadowOffsetX: androidx.compose.ui.unit.Dp = 4.dp,
+    shadowOffsetY: androidx.compose.ui.unit.Dp = 4.dp
+): Modifier = this
+    .drawBehind {
+        val ox = shadowOffsetX.toPx()
+        val oy = shadowOffsetY.toPx()
+        if (ox != 0f || oy != 0f) {
+            drawRect(
+                color = shadowColor,
+                topLeft = Offset(ox, oy),
+                size = size
+            )
+        }
+    }
+    .background(fillColor, NocturnaaShapes.M)
+    .border(borderWidth, borderColor, NocturnaaShapes.M)
 
 fun performNocturnaaToggleHaptic(view: android.view.View) {
     if (!view.isHapticFeedbackEnabled) return
@@ -10808,39 +11056,64 @@ fun NocturnaaToggleSwitch(
             },
         contentAlignment = Alignment.Center
     ) {
-        // Completely plain, flat toggle switch:
-        // - Track: 56dp x 30dp, 4dp corner radius (NocturnaaShapes.S_DP), single flat fill (#2B2B2B OFF -> accentColor ON)
-        // - Thumb: 24dp x 24dp square, 3dp inset, 2dp corner radius (NocturnaaShapes.XS_DP), single flat fill (#9E9E9E OFF -> #FFFFFF ON)
-        // - Pressed state: thumb goes to 85% opacity; nothing else changes
-        // - Zero gradients, zero shadows, zero borders, zero bevels, zero highlight lines
+        // Neo-Brutalist Dark AMOLED Mechanical Toggle Switch:
+        // - Razor-sharp 0dp track with 2dp crisp border & 2.5dp solid offset shadow
+        // - Pure AMOLED #000000 OFF track -> solid accentColor ON track
+        // - High-contrast square thumb (#FFFFFF OFF -> #000000 ON with crisp inner frame)
         Canvas(modifier = Modifier.fillMaxSize()) {
             val clampedP = thumbProgressAnim.value.coerceIn(0f, 1f)
             val pressP = pressProgressAnim.value.coerceIn(0f, 1f)
 
             val trackW = size.width
             val trackH = size.height
-            val trackCornerPx = NocturnaaShapes.S_DP.toPx()
-            val thumbCornerPx = NocturnaaShapes.XS_DP.toPx()
+            val borderPx = 2.dp.toPx()
+            val halfB = borderPx * 0.5f
+            val shadowPx = 2.5.dp.toPx() * (1f - 0.45f * pressP)
 
-            val trackFillColor = lerp(Color(0xFF2B2B2B), accentColor, clampedP)
-            drawRoundRect(
-                color = trackFillColor,
-                topLeft = Offset.Zero,
-                size = Size(trackW, trackH),
-                cornerRadius = CornerRadius(trackCornerPx, trackCornerPx)
+            // Hard offset shadow (zero blur)
+            drawRect(
+                color = lerp(Color(0xFF3A3A3A), Color.White, clampedP),
+                topLeft = Offset(shadowPx, shadowPx),
+                size = Size(trackW, trackH)
             )
 
-            val travelPx = (trackW - insetPx * 2f - thumbSizePx).coerceAtLeast(1f)
-            val thumbLeft = insetPx + travelPx * clampedP
-            val thumbTop = (trackH - thumbSizePx) * 0.5f
-            val thumbBaseColor = lerp(Color(0xFF9E9E9E), Color.White, clampedP)
+            // Track fill
+            val trackFillColor = lerp(Color.Black, accentColor, clampedP)
+            drawRect(
+                color = trackFillColor,
+                topLeft = Offset.Zero,
+                size = Size(trackW, trackH)
+            )
+
+            // Crisp 2dp structural track border
+            drawRect(
+                color = lerp(Color(0xFFD4D4D4), Color.White, clampedP),
+                topLeft = Offset(halfB, halfB),
+                size = Size(trackW - borderPx, trackH - borderPx),
+                style = Stroke(width = borderPx)
+            )
+
+            // Square brutalist block thumb
+            val innerInset = 4.dp.toPx()
+            val blockSize = (trackH - innerInset * 2f).coerceAtLeast(10f)
+            val travelPx = (trackW - innerInset * 2f - blockSize).coerceAtLeast(1f)
+            val thumbLeft = innerInset + travelPx * clampedP
+            val thumbTop = (trackH - blockSize) * 0.5f
+            val thumbFill = lerp(Color.White, Color.Black, clampedP)
             val thumbAlpha = (1f - 0.15f * pressP).coerceIn(0.85f, 1f)
 
-            drawRoundRect(
-                color = thumbBaseColor.copy(alpha = thumbAlpha),
+            drawRect(
+                color = thumbFill.copy(alpha = thumbAlpha),
                 topLeft = Offset(thumbLeft, thumbTop),
-                size = Size(thumbSizePx, thumbSizePx),
-                cornerRadius = CornerRadius(thumbCornerPx, thumbCornerPx)
+                size = Size(blockSize, blockSize)
+            )
+            // Inner mechanical notch line on thumb
+            val notchW = 2.dp.toPx()
+            val notchH = blockSize * 0.46f
+            drawRect(
+                color = lerp(Color.Black, Color.White, clampedP),
+                topLeft = Offset(thumbLeft + (blockSize - notchW) * 0.5f, thumbTop + (blockSize - notchH) * 0.5f),
+                size = Size(notchW, notchH)
             )
         }
     }
@@ -10910,8 +11183,8 @@ fun SettingsHairlineDivider(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(1.dp)
-            .background(Color(0x1AFFFFFF))
+            .height(1.5.dp)
+            .background(Color(0xFF333333))
     )
 }
 
@@ -10928,12 +11201,21 @@ fun OutlinedDonePillButton(
         contentAlignment = Alignment.CenterEnd
     ) {
         Text(
-            text = label,
-            color = Color.White,
+            text = label.uppercase(Locale.ENGLISH),
+            color = Color.Black,
             fontSize = 11.sp,
             fontFamily = lomoFontFamily,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.8.sp,
             modifier = Modifier
-                .border(1.dp, Color(0xFF4D4D4D), NocturnaaShapes.S)
+                .neoBrutalistBox(
+                    fillColor = Color.White,
+                    borderColor = Color.White,
+                    shadowColor = Color(0xFF525252),
+                    borderWidth = 2.dp,
+                    shadowOffsetX = 3.dp,
+                    shadowOffsetY = 3.dp
+                )
                 .padding(horizontal = 14.dp, vertical = 6.dp)
         )
     }
@@ -10955,26 +11237,40 @@ fun NocturnaaSegmentedControl(
         label = "segmentedSlideSpring"
     )
 
-    val trackShape = NocturnaaShapes.S
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .height(48.dp)
             .padding(vertical = 4.dp)
-            .border(1.dp, Color(0x22FFFFFF), trackShape)
-            .background(Color(0xFF101010), trackShape)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = Color(0xFFD4D4D4),
+                shadowColor = Color(0xFF333333),
+                borderWidth = 2.dp,
+                shadowOffsetX = 3.dp,
+                shadowOffsetY = 3.dp
+            )
             .padding(2.dp)
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
             val count = options.size.coerceAtLeast(1)
             val segW = size.width / count.toFloat()
             val x = (animatedIndex * segW).coerceIn(0f, (size.width - segW).coerceAtLeast(0f))
-            val innerCornerPx = NocturnaaShapes.SWATCH_DP.toPx()
-            drawRoundRect(
+            // Vertical structural grid dividers between segments
+            val divW = 1.5.dp.toPx()
+            for (i in 1 until count) {
+                val dx = i * segW
+                drawRect(
+                    color = Color(0xFF333333),
+                    topLeft = Offset(dx - divW * 0.5f, 0f),
+                    size = Size(divW, size.height)
+                )
+            }
+            // Razor-sharp active selection block
+            drawRect(
                 color = accentColor,
                 topLeft = Offset(x, 0f),
-                size = Size(segW, size.height),
-                cornerRadius = CornerRadius(innerCornerPx, innerCornerPx)
+                size = Size(segW, size.height)
             )
         }
 
@@ -11085,11 +11381,22 @@ fun WidgetsManagerView(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Widget Manager",
-                color = Color.White,
-                fontSize = 18.sp,
+                text = "// WIDGETS",
+                color = Color.Black,
+                fontSize = 15.sp,
                 fontFamily = lomoFontFamily,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 1.0.sp,
+                modifier = Modifier
+                    .neoBrutalistBox(
+                        fillColor = Color.White,
+                        borderColor = Color.White,
+                        shadowColor = accentColor,
+                        borderWidth = 2.dp,
+                        shadowOffsetX = 3.dp,
+                        shadowOffsetY = 3.dp
+                    )
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
             )
             OutlinedDonePillButton(
                 lomoFontFamily = lomoFontFamily,
@@ -11115,23 +11422,28 @@ fun WidgetsManagerView(
         ) {
             itemsIndexed(allWidgets) { index, (id, title) ->
                 val enabled = targetWidgetsList.contains(id)
-                if (index > 0) {
-                    SettingsHairlineDivider()
-                }
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(if (enabled) Color(0xFF0C0C0C) else Color.Black)
+                        .padding(bottom = 10.dp, end = 4.dp)
+                        .neoBrutalistBox(
+                            fillColor = if (enabled) Color(0xFF070707) else Color.Black,
+                            borderColor = if (enabled) Color.White else Color(0xFF3A3A3A),
+                            shadowColor = if (enabled) accentColor else Color(0xFF222222),
+                            borderWidth = 2.dp,
+                            shadowOffsetX = 3.dp,
+                            shadowOffsetY = 3.dp
+                        )
                         .drawBehind {
                             if (enabled) {
                                 drawRect(
                                     color = accentColor,
                                     topLeft = Offset.Zero,
-                                    size = Size(2.dp.toPx(), size.height)
+                                    size = Size(4.dp.toPx(), size.height)
                                 )
                             }
                         }
-                        .padding(vertical = 8.dp, horizontal = if (enabled) 12.dp else 0.dp)
+                        .padding(vertical = 8.dp, horizontal = 12.dp)
                 ) {
                     NocturnaaToggleRow(
                         title = title,
@@ -11724,11 +12036,22 @@ fun LauncherSettingsView(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Nocturnaa Settings",
-                            color = Color.White,
-                            fontSize = 18.sp,
+                            text = "// SETTINGS",
+                            color = Color.Black,
+                            fontSize = 15.sp,
                             fontFamily = launcherFont,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.0.sp,
+                            modifier = Modifier
+                                .neoBrutalistBox(
+                                    fillColor = Color.White,
+                                    borderColor = Color.White,
+                                    shadowColor = accentColor,
+                                    borderWidth = 2.dp,
+                                    shadowOffsetX = 3.dp,
+                                    shadowOffsetY = 3.dp
+                                )
+                                .padding(horizontal = 10.dp, vertical = 5.dp)
                         )
                         OutlinedDonePillButton(
                             lomoFontFamily = launcherFont,
@@ -11755,9 +12078,15 @@ fun LauncherSettingsView(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(containerShape)
-                                    .background(Color.Black, containerShape)
-                                    .border(1.dp, Color.White.copy(alpha = 0.14f), containerShape)
+                                    .padding(end = 4.dp, bottom = 4.dp)
+                                    .neoBrutalistBox(
+                                        fillColor = Color.Black,
+                                        borderColor = Color.White,
+                                        shadowColor = Color(0xFF3A3A3A),
+                                        borderWidth = 2.dp,
+                                        shadowOffsetX = 4.dp,
+                                        shadowOffsetY = 4.dp
+                                    )
                             ) {
                                 settingsSections.forEachIndexed { index, sectionSpec ->
                                     val autoNumberTag = String.format(Locale.US, "%02d", index + 1)
@@ -11784,8 +12113,8 @@ fun LauncherSettingsView(
                                         Box(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .height(1.dp)
-                                                .background(Color.White.copy(alpha = 0.08f))
+                                                .height(2.dp)
+                                                .background(Color(0xFF333333))
                                         )
                                     }
                                 }
@@ -12140,11 +12469,22 @@ fun LiveWallpapersWindow(
                             }
                         }
                         Text(
-                            text = "Live Wallpapers",
-                            color = Color.White,
-                            fontSize = 18.sp,
+                            text = "// WALLPAPERS",
+                            color = Color.Black,
+                            fontSize = 14.sp,
                             fontFamily = launcherFont,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.0.sp,
+                            modifier = Modifier
+                                .neoBrutalistBox(
+                                    fillColor = Color.White,
+                                    borderColor = Color.White,
+                                    shadowColor = accentColor,
+                                    borderWidth = 2.dp,
+                                    shadowOffsetX = 3.dp,
+                                    shadowOffsetY = 3.dp
+                                )
+                                .padding(horizontal = 9.dp, vertical = 4.dp)
                         )
                     }
 
@@ -12232,9 +12572,14 @@ fun LiveWallpapersWindow(
                         scaleY = finalScale
                         alpha = entryProg
                     }
-                    .clip(previewCardShape)
-                    .background(Color.Black, previewCardShape)
-                    .border(1.dp, Color.White.copy(alpha = 0.14f), previewCardShape)
+                    .neoBrutalistBox(
+                        fillColor = Color.Black,
+                        borderColor = Color.White,
+                        shadowColor = accentColor,
+                        borderWidth = 2.5.dp,
+                        shadowOffsetX = 5.dp,
+                        shadowOffsetY = 5.dp
+                    )
             ) {
                 val outgoingId = previousWallpaperId
                 if (outgoingId != null) {
@@ -12386,7 +12731,7 @@ fun LiveWallpapersWindow(
             val defaultTopDp = with(density) { defaultTopY.toDp() }
             val defaultPanelHeightDp = with(density) { defaultPanelHeightPx.toDp() }
             val panelCornerPx = with(density) { NocturnaaShapes.M_DP.toPx() }
-            val panelBorderStrokePx = with(density) { 1.dp.toPx() }
+            val panelBorderStrokePx = with(density) { 2.dp.toPx() }
             val eightDpRisePx = with(density) { 8.dp.toPx() }
 
             val selectedCatalogItem = remember(selectedWallpaperId) {
@@ -12433,20 +12778,18 @@ fun LiveWallpapersWindow(
                                 )
                             }
                             nc.clipPath(clipPath)
-                            drawRoundRect(
-                                color = Color(0xFF080808),
+                            drawRect(
+                                color = Color.Black,
                                 topLeft = Offset(0f, shiftY),
-                                size = Size(size.width, visibleH),
-                                cornerRadius = CornerRadius(panelCornerPx, panelCornerPx)
+                                size = Size(size.width, visibleH)
                             )
                             this@drawWithContent.drawContent()
                             nc.restoreToCount(saveCount)
                         }
-                        drawRoundRect(
-                            color = Color.White.copy(alpha = 0.07f),
+                        drawRect(
+                            color = Color.White,
                             topLeft = Offset(0f, shiftY),
                             size = Size(size.width, visibleH),
-                            cornerRadius = CornerRadius(panelCornerPx, panelCornerPx),
                             style = Stroke(width = panelBorderStrokePx)
                         )
                     }
@@ -12526,8 +12869,8 @@ fun LiveWallpapersWindow(
                     ) {
                         Box(
                             modifier = Modifier
-                                .size(width = 40.dp, height = 4.dp)
-                                .background(Color.White.copy(alpha = 0.25f), NocturnaaShapes.XS)
+                                .size(width = 48.dp, height = 4.dp)
+                                .background(Color.White, NocturnaaShapes.XS)
                         )
                     }
 
@@ -12603,8 +12946,8 @@ fun LiveWallpapersWindow(
                                                                     .clip(NocturnaaShapes.S)
                                                                     .background(Color.Black, NocturnaaShapes.S)
                                                                     .border(
-                                                                        width = 1.dp,
-                                                                        color = Color.White.copy(alpha = 0.08f),
+                                                                        width = 1.5.dp,
+                                                                        color = Color(0xFF444444),
                                                                         shape = NocturnaaShapes.S
                                                                     )
                                                             ) {
@@ -12691,7 +13034,9 @@ fun LiveWallpapersWindow(
                                                 Row(
                                                     modifier = Modifier
                                                         .graphicsLayer { alpha = setActiveAlpha }
-                                                        .padding(horizontal = 4.dp, vertical = 6.dp),
+                                                        .background(Color.Black, NocturnaaShapes.S)
+                                                        .border(2.dp, accentColor, NocturnaaShapes.S)
+                                                        .padding(horizontal = 10.dp, vertical = 5.dp),
                                                     verticalAlignment = Alignment.CenterVertically,
                                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                                 ) {
@@ -12723,7 +13068,14 @@ fun LiveWallpapersWindow(
                                                 ) {
                                                     Box(
                                                         modifier = Modifier
-                                                            .background(accentColor, NocturnaaShapes.S)
+                                                            .neoBrutalistBox(
+                                                                fillColor = accentColor,
+                                                                borderColor = Color.White,
+                                                                shadowColor = Color(0xFF4A4A4A),
+                                                                borderWidth = 2.dp,
+                                                                shadowOffsetX = 3.dp,
+                                                                shadowOffsetY = 3.dp
+                                                            )
                                                             .padding(horizontal = 16.dp, vertical = 6.dp),
                                                         contentAlignment = Alignment.Center
                                                     ) {
@@ -15383,10 +15735,14 @@ fun NocturnaaSettingSlider(
             ) {
                 Text(
                     text = "${formattedCurrent}${unit}",
-                    color = accentColor,
-                    fontSize = 12.sp,
+                    color = Color.Black,
+                    fontSize = 11.sp,
                     fontFamily = lomoFontFamily,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier
+                        .background(accentColor, NocturnaaShapes.S)
+                        .border(1.5.dp, Color.White, NocturnaaShapes.S)
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
                 )
                 Box(
                     modifier = Modifier
@@ -15400,10 +15756,19 @@ fun NocturnaaSettingSlider(
                     contentAlignment = Alignment.CenterEnd
                 ) {
                     Text(
-                        text = "Reset",
-                        color = if (isAtDefault) Color(0xFF4D4D4D) else Color(0xFF9E9E9E),
-                        fontSize = 11.sp,
-                        fontFamily = LocalLauncherFont.current
+                        text = "RST",
+                        color = if (isAtDefault) Color(0xFF444444) else Color.White,
+                        fontSize = 10.sp,
+                        fontFamily = lomoFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier
+                            .border(
+                                1.5.dp,
+                                if (isAtDefault) Color(0xFF2A2A2A) else Color(0xFFCCCCCC),
+                                NocturnaaShapes.S
+                            )
+                            .background(Color.Black, NocturnaaShapes.S)
+                            .padding(horizontal = 7.dp, vertical = 2.dp)
                     )
                 }
             }
@@ -15513,19 +15878,17 @@ fun NocturnaaSettingSlider(
             contentAlignment = Alignment.CenterStart
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
-                val stroke1DpPx = 1.dp.toPx()
-                val stroke1_5DpPx = 1.5.dp.toPx()
-                val half1 = stroke1DpPx * 0.5f
+                val borderPx = 2.dp.toPx()
+                val halfB = borderPx * 0.5f
+                val shadowPx = 2.5.dp.toPx()
 
-                val trackH = 12.dp.toPx()
-                val trackRadiusPx = NocturnaaShapes.S_DP.toPx()
-                val thumbW = 14.dp.toPx()
+                val trackH = 14.dp.toPx()
+                val thumbW = 16.dp.toPx()
                 val thumbH = 28.dp.toPx()
-                val thumbRadiusPx = NocturnaaShapes.SWATCH_DP.toPx()
                 val thumbHalfW = thumbW * 0.5f
 
-                val trackLeft = stroke1DpPx
-                val trackRight = (size.width - stroke1DpPx).coerceAtLeast(trackLeft + thumbW)
+                val trackLeft = borderPx
+                val trackRight = (size.width - borderPx - shadowPx).coerceAtLeast(trackLeft + thumbW)
                 val trackTotalW = trackRight - trackLeft
                 val usableW = (trackTotalW - thumbW).coerceAtLeast(1f)
 
@@ -15534,76 +15897,63 @@ fun NocturnaaSettingSlider(
                 val centerY = size.height * 0.5f
                 val trackTop = centerY - trackH * 0.5f
 
-                // 1. Track inner fills (left of thumb = current accentColor, right of thumb = #0A0A0A)
-                val fillInset = stroke1DpPx * 2f
-                val fillLeft = trackLeft + fillInset
-                val fillRight = trackRight - fillInset
-                val fillTop = trackTop + fillInset
-                val fillH = (trackH - fillInset * 2f).coerceAtLeast(1f)
-                val fillCorner = (trackRadiusPx - fillInset).coerceAtLeast(1f)
-
-                drawRoundRect(
-                    color = Color(0xFF0A0A0A),
-                    topLeft = Offset(fillLeft, fillTop),
-                    size = Size((fillRight - fillLeft).coerceAtLeast(1f), fillH),
-                    cornerRadius = CornerRadius(fillCorner, fillCorner)
+                // 1. Hard offset track shadow
+                drawRect(
+                    color = Color(0xFF333333),
+                    topLeft = Offset(trackLeft + shadowPx, trackTop + shadowPx),
+                    size = Size(trackTotalW, trackH)
                 )
 
-                val activeFillW = (thumbCenterX - fillLeft).coerceIn(0f, fillRight - fillLeft)
+                // 2. Pure AMOLED #000000 trough + solid accentColor fill
+                drawRect(
+                    color = Color.Black,
+                    topLeft = Offset(trackLeft, trackTop),
+                    size = Size(trackTotalW, trackH)
+                )
+                val activeFillW = (thumbCenterX - trackLeft).coerceIn(0f, trackTotalW)
                 if (activeFillW > 0.5f) {
-                    drawRoundRect(
+                    drawRect(
                         color = accentColor,
-                        topLeft = Offset(fillLeft, fillTop),
-                        size = Size(activeFillW, fillH),
-                        cornerRadius = CornerRadius(fillCorner, fillCorner)
+                        topLeft = Offset(trackLeft, trackTop),
+                        size = Size(activeFillW, trackH)
                     )
                 }
 
-                // 2. Track Double Outline: outer 1dp #5A5A5A + inner 1dp #151515
-                drawRoundRect(
-                    color = Color(0xFF5A5A5A),
-                    topLeft = Offset(trackLeft + half1, trackTop + half1),
-                    size = Size(trackTotalW - stroke1DpPx, trackH - stroke1DpPx),
-                    cornerRadius = CornerRadius(trackRadiusPx - half1, trackRadiusPx - half1),
-                    style = Stroke(width = stroke1DpPx)
-                )
-                val innerTrackStrokeOffset = stroke1DpPx + half1
-                val innerTrackCorner = (trackRadiusPx - innerTrackStrokeOffset).coerceAtLeast(1f)
-                drawRoundRect(
-                    color = Color(0xFF151515),
-                    topLeft = Offset(trackLeft + innerTrackStrokeOffset, trackTop + innerTrackStrokeOffset),
-                    size = Size(trackTotalW - innerTrackStrokeOffset * 2f, trackH - innerTrackStrokeOffset * 2f),
-                    cornerRadius = CornerRadius(innerTrackCorner, innerTrackCorner),
-                    style = Stroke(width = stroke1DpPx)
+                // 3. Crisp 2dp white structural border around track
+                drawRect(
+                    color = Color(0xFFD4D4D4),
+                    topLeft = Offset(trackLeft + halfB, trackTop + halfB),
+                    size = Size(trackTotalW - borderPx, trackH - borderPx),
+                    style = Stroke(width = borderPx)
                 )
 
-                // 3. Thumb: 14dp wide x 28dp tall, 3dp radius, fill #EDEDED (darkened by 6% to #DFDFDF while dragged),
-                //    outer 1dp outline #8A8A8A + inner 1.5dp outline #1C1C1C
+                // 4. Chunky Neo-Brutalist square fader thumb with hard offset shadow & black center grip
                 val thumbLeft = thumbCenterX - thumbHalfW
                 val thumbTop = centerY - thumbH * 0.5f
-                val thumbFillColor = if (isDragging) Color(0xFFDFDFDF) else Color(0xFFEDEDED)
+                val thumbFill = if (isDragging) accentColor else Color.White
 
-                drawRoundRect(
-                    color = thumbFillColor,
+                drawRect(
+                    color = Color(0xFF3A3A3A),
+                    topLeft = Offset(thumbLeft + shadowPx, thumbTop + shadowPx),
+                    size = Size(thumbW, thumbH)
+                )
+                drawRect(
+                    color = thumbFill,
                     topLeft = Offset(thumbLeft, thumbTop),
-                    size = Size(thumbW, thumbH),
-                    cornerRadius = CornerRadius(thumbRadiusPx, thumbRadiusPx)
+                    size = Size(thumbW, thumbH)
                 )
-                drawRoundRect(
-                    color = Color(0xFF8A8A8A),
-                    topLeft = Offset(thumbLeft + half1, thumbTop + half1),
-                    size = Size(thumbW - stroke1DpPx, thumbH - stroke1DpPx),
-                    cornerRadius = CornerRadius(thumbRadiusPx - half1, thumbRadiusPx - half1),
-                    style = Stroke(width = stroke1DpPx)
+                drawRect(
+                    color = Color.Black,
+                    topLeft = Offset(thumbLeft + halfB, thumbTop + halfB),
+                    size = Size(thumbW - borderPx, thumbH - borderPx),
+                    style = Stroke(width = borderPx)
                 )
-                val innerThumbOffset = stroke1DpPx + stroke1_5DpPx * 0.5f
-                val innerThumbCorner = (thumbRadiusPx - innerThumbOffset).coerceAtLeast(0.8f)
-                drawRoundRect(
-                    color = Color(0xFF1C1C1C),
-                    topLeft = Offset(thumbLeft + innerThumbOffset, thumbTop + innerThumbOffset),
-                    size = Size(thumbW - innerThumbOffset * 2f, thumbH - innerThumbOffset * 2f),
-                    cornerRadius = CornerRadius(innerThumbCorner, innerThumbCorner),
-                    style = Stroke(width = stroke1_5DpPx)
+                val gripW = 2.dp.toPx()
+                val gripH = thumbH * 0.48f
+                drawRect(
+                    color = Color.Black,
+                    topLeft = Offset(thumbLeft + (thumbW - gripW) * 0.5f, thumbTop + (thumbH - gripH) * 0.5f),
+                    size = Size(gripW, gripH)
                 )
             }
         }
@@ -16021,8 +16371,15 @@ fun SettingsBackdropControlCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(144.dp)
+                    .neoBrutalistBox(
+                        fillColor = Color.Black,
+                        borderColor = Color.White,
+                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                        borderWidth = 2.dp,
+                        shadowOffsetX = 3.dp,
+                        shadowOffsetY = 3.dp
+                    )
                     .clip(innerCardShape)
-                    .border(1.dp, Color(0x24FFFFFF), innerCardShape)
             ) {
                 WallpaperSampleBackdrop(
                     blurFraction = blurFrac,
@@ -16107,11 +16464,13 @@ fun SettingsBackdropControlCard(
                             )
                             Text(
                                 text = "DONE",
-                                color = Color.White,
+                                color = Color.Black,
                                 fontSize = 8.sp,
                                 fontFamily = lomoFontFamily,
+                                fontWeight = FontWeight.Bold,
                                 modifier = Modifier
-                                    .border(1.dp, Color(0xFF4D4D4D), NocturnaaShapes.S)
+                                    .background(Color.White, NocturnaaShapes.S)
+                                    .border(1.dp, Color.White, NocturnaaShapes.S)
                                     .padding(horizontal = 8.dp, vertical = 2.dp)
                             )
                         }
@@ -16193,7 +16552,7 @@ fun NocturnaaCollapsibleSection(
     val density = LocalDensity.current
     val eightDpPx = with(density) { 8.dp.toPx() }
     val dissolveZone24DpPx = with(density) { 24.dp.toPx() }
-    val snappedBarWidthPx = with(density) { max(1, 2.dp.roundToPx()).toFloat() }
+    val snappedBarWidthPx = with(density) { max(2, 4.dp.roundToPx()).toFloat() }
     val snappedCornerInsetPx = with(density) { containerCornerRadiusDp.roundToPx().toFloat() }
 
     val heightProgressAnim = remember { Animatable(if (expanded) 1f else 0f) }
@@ -16296,10 +16655,16 @@ fun NocturnaaCollapsibleSection(
                 ) {
                     Text(
                         text = indexTag,
-                        color = Color(0xFF7A7A7A),
-                        fontSize = 13.sp,
+                        color = if (expanded) Color.Black else Color.White,
+                        fontSize = 11.sp,
                         fontFamily = lomoFontFamily,
-                        modifier = Modifier.widthIn(min = 24.dp)
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier
+                            .widthIn(min = 28.dp)
+                            .background(if (expanded) accentColor else Color.Black, NocturnaaShapes.S)
+                            .border(1.5.dp, if (expanded) Color.White else Color(0xFF737373), NocturnaaShapes.S)
+                            .padding(horizontal = 5.dp, vertical = 2.dp)
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -16340,17 +16705,21 @@ fun NocturnaaCollapsibleSection(
             if (headerTrailingContent != null) {
                 headerTrailingContent()
             } else {
-                val hProgForChevron = heightProgressAnim.value.coerceIn(0f, 1f)
-                val chevronColor = androidx.compose.ui.graphics.lerp(Color(0xFF737373), accentColor, hProgForChevron)
-                Text(
-                    text = "›",
-                    color = chevronColor,
-                    fontSize = 18.sp,
-                    fontFamily = lomoFontFamily,
-                    modifier = Modifier.graphicsLayer {
-                        rotationZ = 90f * heightProgressAnim.value.coerceIn(0f, 1f)
-                    }
-                )
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .background(if (expanded) Color.White else Color.Black, NocturnaaShapes.S)
+                        .border(1.5.dp, if (expanded) Color.White else Color(0xFF737373), NocturnaaShapes.S),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (expanded) "−" else "+",
+                        color = if (expanded) Color.Black else Color.White,
+                        fontSize = 14.sp,
+                        fontFamily = lomoFontFamily,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
 
@@ -16539,13 +16908,21 @@ fun SettingCard(
             modifier = Modifier.weight(1f).padding(end = 12.dp)
         )
         Text(
-            text = actionLabel,
+            text = actionLabel.uppercase(Locale.ENGLISH),
             color = Color.White,
             fontSize = 10.sp,
             fontFamily = lomoFontFamily,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier
-                .border(1.dp, Color(0xFF4D4D4D), NocturnaaShapes.S)
-                .padding(horizontal = 14.dp, vertical = 5.dp)
+                .neoBrutalistBox(
+                    fillColor = Color.Black,
+                    borderColor = Color.White,
+                    shadowColor = NocturnaaBrutalist.ShadowDefault,
+                    borderWidth = 1.5.dp,
+                    shadowOffsetX = 2.5.dp,
+                    shadowOffsetY = 2.5.dp
+                )
+                .padding(horizontal = 12.dp, vertical = 5.dp)
         )
     }
 }
@@ -19445,12 +19822,14 @@ fun RetroSplitFlapClockWidget(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(
-                width = if (is80s) 1.4.dp else 1.dp,
-                color = if (is80s) accentColor else if (isCyber) accentColor.copy(alpha = 0.55f) else Color(0xFF222222),
-                shape = RoundedCornerShape(if (is80s) 2.dp else 10.dp)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = if (is80s || isCyber) accentColor else Color.White,
+                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                borderWidth = 2.dp,
+                shadowOffsetX = 4.dp,
+                shadowOffsetY = 4.dp
             )
-            .background(if (is80s) Color(0xFF030803) else Color(0xFF060606), RoundedCornerShape(if (is80s) 2.dp else 10.dp))
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -19570,12 +19949,12 @@ private fun SplitFlapMechanicalTile(
     lomoFontFamily: FontFamily,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(if (sharpCorners) 2.dp else 7.dp)
+    val shape = NocturnaaShapes.S
     Box(
         modifier = modifier
             .height(tileHeight)
-            .border(1.dp, borderColor, shape)
-            .background(Color(0xFF0D0D0D), shape),
+            .border(1.5.dp, if (sharpCorners) borderColor else Color.White, shape)
+            .background(Color(0xFF080808), shape),
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -19659,19 +20038,21 @@ fun RetroAnalogChronoWidget(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .border(
-                width = if (is80s) 1.4.dp else 1.dp,
-                color = if (is80s) accentColor else if (isCyber) accentColor.copy(alpha = 0.55f) else Color(0xFF222222),
-                shape = RoundedCornerShape(if (is80s) 2.dp else 10.dp)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = if (is80s || isCyber) accentColor else Color.White,
+                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                borderWidth = 2.dp,
+                shadowOffsetX = 4.dp,
+                shadowOffsetY = 4.dp
             )
-            .background(if (is80s) Color(0xFF030803) else Color(0xFF060606), RoundedCornerShape(if (is80s) 2.dp else 10.dp))
             .combinedClickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = { onOpenClockApp() },
                 onLongClick = { onLongPressHome() }
             )
-            .padding(horizontal = 14.dp, vertical = if (sizeMode == "compact") 8.dp else 12.dp),
+            .padding(horizontal = 14.dp, vertical = if (sizeMode == "compact") 9.dp else 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -19919,13 +20300,15 @@ fun PrecisionChronographWidget(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .border(
-                width = if (is80s) 1.4.dp else 1.dp,
-                color = if (is80s) accentColor else if (isCyber) accentColor.copy(alpha = 0.55f) else Color(0xFF242424),
-                shape = RoundedCornerShape(if (is80s) 2.dp else 10.dp)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = if (is80s || isCyber) accentColor else Color.White,
+                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                borderWidth = 2.dp,
+                shadowOffsetX = 4.dp,
+                shadowOffsetY = 4.dp
             )
-            .background(if (is80s) Color(0xFF030803) else Color(0xFF060606), RoundedCornerShape(if (is80s) 2.dp else 10.dp))
-            .padding(horizontal = 14.dp, vertical = if (sizeMode == "compact") 8.dp else 12.dp),
+            .padding(horizontal = 14.dp, vertical = if (sizeMode == "compact") 9.dp else 12.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -20099,14 +20482,13 @@ fun PrecisionChronographWidget(
                     fontFamily = lomoFontFamily,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
-                        .background(
-                            if (running) accentColor else Color(0xFF171717),
-                            RoundedCornerShape(if (is80s) 2.dp else 5.dp)
-                        )
-                        .border(
-                            1.dp,
-                            if (running || is80s) accentColor else Color(0xFF2E2E2E),
-                            RoundedCornerShape(if (is80s) 2.dp else 5.dp)
+                        .neoBrutalistBox(
+                            fillColor = if (running) accentColor else Color.Black,
+                            borderColor = if (running || is80s) accentColor else Color.White,
+                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                            borderWidth = 1.5.dp,
+                            shadowOffsetX = 2.dp,
+                            shadowOffsetY = 2.dp
                         )
                         .clickable {
                             onTick()
@@ -20128,8 +20510,14 @@ fun PrecisionChronographWidget(
                     fontFamily = lomoFontFamily,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier
-                        .border(1.dp, if (is80s) accentColor.copy(alpha = 0.7f) else Color(0xFF282828), RoundedCornerShape(if (is80s) 2.dp else 5.dp))
-                        .background(Color(0xFF101010), RoundedCornerShape(if (is80s) 2.dp else 5.dp))
+                        .neoBrutalistBox(
+                            fillColor = Color.Black,
+                            borderColor = if (is80s) accentColor else Color(0xFF8A8A8A),
+                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                            borderWidth = 1.5.dp,
+                            shadowOffsetX = 2.dp,
+                            shadowOffsetY = 2.dp
+                        )
                         .clickable {
                             onTick()
                             if (running) {
@@ -20186,13 +20574,15 @@ fun RetroDotMatrixCalendarWidget(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(
-                width = if (is80s) 1.4.dp else 1.dp,
-                color = if (is80s) accentColor else if (isCyber) accentColor.copy(alpha = 0.55f) else Color(0xFF222222),
-                shape = RoundedCornerShape(if (is80s) 2.dp else 10.dp)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = if (is80s || isCyber) accentColor else Color.White,
+                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                borderWidth = 2.dp,
+                shadowOffsetX = 4.dp,
+                shadowOffsetY = 4.dp
             )
-            .background(if (is80s) Color(0xFF030803) else Color(0xFF050505), RoundedCornerShape(if (is80s) 2.dp else 10.dp))
-            .padding(horizontal = 12.dp, vertical = if (sizeMode == "compact") 8.dp else 12.dp)
+            .padding(horizontal = 12.dp, vertical = if (sizeMode == "compact") 9.dp else 12.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -20235,8 +20625,8 @@ fun RetroDotMatrixCalendarWidget(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(1.dp)
-                .background(if (is80s) accentColor.copy(alpha = 0.75f) else Color(0xFF1A1A1A))
+                .height(2.dp)
+                .background(if (is80s) accentColor else Color.White)
         )
         Spacer(modifier = Modifier.height(6.dp))
 
@@ -20270,7 +20660,9 @@ fun RetroDotMatrixCalendarWidget(
                                 )
                                 .then(
                                     if (isToday) {
-                                        Modifier.background(accentColor, RoundedCornerShape(if (is80s) 0.dp else 4.dp))
+                                        Modifier
+                                            .background(accentColor, NocturnaaShapes.S)
+                                            .border(1.dp, Color.White, NocturnaaShapes.S)
                                     } else {
                                         Modifier
                                     }
@@ -20379,8 +20771,14 @@ fun RetroWeekTimelineStripWidget(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(1.4.dp, accentColor, RoundedCornerShape(2.dp))
-                    .background(Color(0xFF030803), RoundedCornerShape(2.dp))
+                    .neoBrutalistBox(
+                        fillColor = Color.Black,
+                        borderColor = accentColor,
+                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                        borderWidth = 2.dp,
+                        shadowOffsetX = 4.dp,
+                        shadowOffsetY = 4.dp
+                    )
             ) {
                 eightDays.chunked(4).forEachIndexed { rIdx, rowItems ->
                     if (rIdx > 0) {
@@ -20463,9 +20861,15 @@ fun RetroWeekTimelineStripWidget(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, if (isCyber) accentColor.copy(alpha = 0.55f) else Color(0xFF222222), RoundedCornerShape(10.dp))
-            .background(Color(0xFF060606), RoundedCornerShape(10.dp))
-            .padding(horizontal = 12.dp, vertical = if (sizeMode == "compact") 8.dp else 10.dp)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = if (isCyber) accentColor else Color.White,
+                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                borderWidth = 2.dp,
+                shadowOffsetX = 4.dp,
+                shadowOffsetY = 4.dp
+            )
+            .padding(horizontal = 12.dp, vertical = if (sizeMode == "compact") 9.dp else 11.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -20476,15 +20880,13 @@ fun RetroWeekTimelineStripWidget(
                     modifier = Modifier
                         .weight(1f)
                         .border(
-                            1.dp,
-                            if (isToday) accentColor else Color(0xFF1F1F1F),
-                            RoundedCornerShape(if (isCyber) 2.dp else 6.dp)
+                            1.5.dp,
+                            if (isToday) Color.White else Color(0xFF333333),
+                            NocturnaaShapes.S
                         )
                         .background(
-                            if (isToday) {
-                                if (isCyber) accentColor else accentColor.copy(alpha = 0.16f)
-                            } else Color(0xFF0C0C0C),
-                            RoundedCornerShape(if (isCyber) 2.dp else 6.dp)
+                            if (isToday) accentColor else Color.Black,
+                            NocturnaaShapes.S
                         )
                         .padding(vertical = if (sizeMode == "large") 8.dp else if (sizeMode == "compact") 4.dp else 6.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -20492,16 +20894,14 @@ fun RetroWeekTimelineStripWidget(
                 ) {
                     Text(
                         text = dayLbl,
-                        color = if (isToday) {
-                            if (isCyber) Color.Black else accentColor
-                        } else Color(0xFF737373),
+                        color = if (isToday) Color.Black else Color(0xFF8A8A8A),
                         fontSize = 8.sp,
                         fontFamily = lomoFontFamily,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
                         text = dayNum.toString().padStart(2, '0'),
-                        color = if (isToday && isCyber) Color.Black else Color.White,
+                        color = if (isToday) Color.Black else Color.White,
                         fontSize = if (sizeMode == "large") 14.sp else 12.sp,
                         fontFamily = lomoFontFamily,
                         fontWeight = FontWeight.Bold
@@ -20549,7 +20949,7 @@ fun RetroWeekTimelineStripWidget(
                                     isPast -> Color.White.copy(alpha = 0.80f)
                                     else -> Color(0xFF1D1D1D)
                                 },
-                                shape = RoundedCornerShape(1.dp)
+                                shape = NocturnaaShapes.XS
                             )
                     )
                 }
@@ -20598,13 +20998,15 @@ fun RetroYearDotMatrixWidget(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .border(
-                width = if (is80s) 1.4.dp else 1.dp,
-                color = if (is80s) accentColor else if (isCyber) accentColor.copy(alpha = 0.55f) else Color(0xFF222222),
-                shape = RoundedCornerShape(if (is80s) 2.dp else 10.dp)
+            .neoBrutalistBox(
+                fillColor = Color.Black,
+                borderColor = if (is80s || isCyber) accentColor else Color.White,
+                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                borderWidth = 2.dp,
+                shadowOffsetX = 4.dp,
+                shadowOffsetY = 4.dp
             )
-            .background(if (is80s) Color(0xFF030803) else Color(0xFF060606), RoundedCornerShape(if (is80s) 2.dp else 10.dp))
-            .padding(horizontal = 12.dp, vertical = if (sizeMode == "compact") 8.dp else 10.dp)
+            .padding(horizontal = 12.dp, vertical = if (sizeMode == "compact") 9.dp else 11.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -20662,13 +21064,14 @@ fun RetroYearDotMatrixWidget(
                 } else {
                     val col = when {
                         d == dayOfYear -> accentColor
-                        d < dayOfYear -> Color.White.copy(alpha = 0.78f)
-                        else -> Color(0xFF222222)
+                        d < dayOfYear -> Color.White
+                        else -> Color(0xFF262626)
                     }
-                    drawCircle(
+                    val sq = if (d == dayOfYear) (min(cellW, cellH) * 0.78f).coerceAtLeast(3f) else (min(cellW, cellH) * 0.56f).coerceAtLeast(2f)
+                    drawRect(
                         color = col,
-                        radius = if (d == dayOfYear) dotR * 1.35f else dotR,
-                        center = Offset(cx, cy)
+                        topLeft = Offset(cx - sq * 0.5f, cy - sq * 0.5f),
+                        size = Size(sq, sq)
                     )
                 }
             }
