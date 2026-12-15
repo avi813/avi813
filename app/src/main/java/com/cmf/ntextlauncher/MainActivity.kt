@@ -6295,7 +6295,7 @@ fun HomeScreenView(
                                     .neoBrutalistBox(
                                         fillColor = Color.Black,
                                         borderColor = if (wStyle == "80s_retro" || wStyle == "cyber_hud") accentColor else Color.White,
-                                        shadowColor = if (wStyle == "80s_retro") accentColor.copy(alpha = 0.45f) else NocturnaaBrutalist.ShadowDefault,
+                                        shadowColor = if (wStyle == "80s_retro") accentColor.copy(alpha = 0.45f) else NocturnaaBrutalist.ShadowSteel,
                                         borderWidth = 2.dp,
                                         shadowOffsetX = 4.dp,
                                         shadowOffsetY = 4.dp
@@ -6461,7 +6461,7 @@ fun HomeScreenView(
                                     .neoBrutalistBox(
                                         fillColor = Color.Black,
                                         borderColor = if (wStyle == "80s_retro" || wStyle == "cyber_hud") accentColor else Color.White,
-                                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                        shadowColor = NocturnaaBrutalist.ShadowSteel,
                                         borderWidth = 2.dp,
                                         shadowOffsetX = 4.dp,
                                         shadowOffsetY = 4.dp
@@ -6999,7 +6999,7 @@ private fun HomeClockWidgetContent(
                                         .neoBrutalistBox(
                                             fillColor = Color.Black,
                                             borderColor = accentColor,
-                                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                            shadowColor = NocturnaaBrutalist.ShadowSteel,
                                             borderWidth = 2.dp,
                                             shadowOffsetX = 4.dp,
                                             shadowOffsetY = 4.dp
@@ -7050,7 +7050,7 @@ private fun HomeClockWidgetContent(
                                         .neoBrutalistBox(
                                             fillColor = Color.Black,
                                             borderColor = accentColor,
-                                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                            shadowColor = NocturnaaBrutalist.ShadowSteel,
                                             borderWidth = 2.dp,
                                             shadowOffsetX = 4.dp,
                                             shadowOffsetY = 4.dp
@@ -7132,7 +7132,7 @@ private fun HomeClockWidgetContent(
                                         .neoBrutalistBox(
                                             fillColor = Color.Black,
                                             borderColor = Color.White,
-                                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                            shadowColor = NocturnaaBrutalist.ShadowSteel,
                                             borderWidth = 2.dp,
                                             shadowOffsetX = 4.dp,
                                             shadowOffsetY = 4.dp
@@ -7449,7 +7449,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7487,7 +7487,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = if (torchEnabled) accentColor else Color.White,
-                                                shadowColor = if (torchEnabled) accentColor else NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = if (torchEnabled) accentColor else NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7525,7 +7525,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = if (torchEnabled) accentColor else Color.White,
-                                                shadowColor = if (torchEnabled) accentColor else NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = if (torchEnabled) accentColor else NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7572,7 +7572,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7630,7 +7630,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7687,7 +7687,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = Color.White,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7768,7 +7768,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7799,7 +7799,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7823,7 +7823,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = Color.White,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7860,7 +7860,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7910,7 +7910,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -7948,7 +7948,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = if (zenActive) accentColor else Color.White,
-                                                shadowColor = if (zenActive) accentColor else NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = if (zenActive) accentColor else NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -8001,7 +8001,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -8032,7 +8032,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = accentColor,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -8055,7 +8055,7 @@ private fun HomeUtilityWidgetContent(
                                             .neoBrutalistBox(
                                                 fillColor = Color.Black,
                                                 borderColor = Color.White,
-                                                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                                shadowColor = NocturnaaBrutalist.ShadowSteel,
                                                 borderWidth = 2.dp,
                                                 shadowOffsetX = 4.dp,
                                                 shadowOffsetY = 4.dp
@@ -8112,7 +8112,7 @@ private fun HomePinnedAppsWidgetContent(
                                     .neoBrutalistBox(
                                         fillColor = Color.Black,
                                         borderColor = Color.White,
-                                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                                        shadowColor = NocturnaaBrutalist.ShadowSteel,
                                         borderWidth = 2.dp,
                                         shadowOffsetX = 4.dp,
                                         shadowOffsetY = 4.dp
@@ -16374,7 +16374,7 @@ fun SettingsBackdropControlCard(
                     .neoBrutalistBox(
                         fillColor = Color.Black,
                         borderColor = Color.White,
-                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                        shadowColor = NocturnaaBrutalist.ShadowSteel,
                         borderWidth = 2.dp,
                         shadowOffsetX = 3.dp,
                         shadowOffsetY = 3.dp
@@ -16917,7 +16917,7 @@ fun SettingCard(
                 .neoBrutalistBox(
                     fillColor = Color.Black,
                     borderColor = Color.White,
-                    shadowColor = NocturnaaBrutalist.ShadowDefault,
+                    shadowColor = NocturnaaBrutalist.ShadowSteel,
                     borderWidth = 1.5.dp,
                     shadowOffsetX = 2.5.dp,
                     shadowOffsetY = 2.5.dp
@@ -19825,7 +19825,7 @@ fun RetroSplitFlapClockWidget(
             .neoBrutalistBox(
                 fillColor = Color.Black,
                 borderColor = if (is80s || isCyber) accentColor else Color.White,
-                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                shadowColor = NocturnaaBrutalist.ShadowSteel,
                 borderWidth = 2.dp,
                 shadowOffsetX = 4.dp,
                 shadowOffsetY = 4.dp
@@ -20041,7 +20041,7 @@ fun RetroAnalogChronoWidget(
             .neoBrutalistBox(
                 fillColor = Color.Black,
                 borderColor = if (is80s || isCyber) accentColor else Color.White,
-                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                shadowColor = NocturnaaBrutalist.ShadowSteel,
                 borderWidth = 2.dp,
                 shadowOffsetX = 4.dp,
                 shadowOffsetY = 4.dp
@@ -20303,7 +20303,7 @@ fun PrecisionChronographWidget(
             .neoBrutalistBox(
                 fillColor = Color.Black,
                 borderColor = if (is80s || isCyber) accentColor else Color.White,
-                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                shadowColor = NocturnaaBrutalist.ShadowSteel,
                 borderWidth = 2.dp,
                 shadowOffsetX = 4.dp,
                 shadowOffsetY = 4.dp
@@ -20485,7 +20485,7 @@ fun PrecisionChronographWidget(
                         .neoBrutalistBox(
                             fillColor = if (running) accentColor else Color.Black,
                             borderColor = if (running || is80s) accentColor else Color.White,
-                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                            shadowColor = NocturnaaBrutalist.ShadowSteel,
                             borderWidth = 1.5.dp,
                             shadowOffsetX = 2.dp,
                             shadowOffsetY = 2.dp
@@ -20513,7 +20513,7 @@ fun PrecisionChronographWidget(
                         .neoBrutalistBox(
                             fillColor = Color.Black,
                             borderColor = if (is80s) accentColor else Color(0xFF8A8A8A),
-                            shadowColor = NocturnaaBrutalist.ShadowDefault,
+                            shadowColor = NocturnaaBrutalist.ShadowSteel,
                             borderWidth = 1.5.dp,
                             shadowOffsetX = 2.dp,
                             shadowOffsetY = 2.dp
@@ -20577,7 +20577,7 @@ fun RetroDotMatrixCalendarWidget(
             .neoBrutalistBox(
                 fillColor = Color.Black,
                 borderColor = if (is80s || isCyber) accentColor else Color.White,
-                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                shadowColor = NocturnaaBrutalist.ShadowSteel,
                 borderWidth = 2.dp,
                 shadowOffsetX = 4.dp,
                 shadowOffsetY = 4.dp
@@ -20774,7 +20774,7 @@ fun RetroWeekTimelineStripWidget(
                     .neoBrutalistBox(
                         fillColor = Color.Black,
                         borderColor = accentColor,
-                        shadowColor = NocturnaaBrutalist.ShadowDefault,
+                        shadowColor = NocturnaaBrutalist.ShadowSteel,
                         borderWidth = 2.dp,
                         shadowOffsetX = 4.dp,
                         shadowOffsetY = 4.dp
@@ -20864,7 +20864,7 @@ fun RetroWeekTimelineStripWidget(
             .neoBrutalistBox(
                 fillColor = Color.Black,
                 borderColor = if (isCyber) accentColor else Color.White,
-                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                shadowColor = NocturnaaBrutalist.ShadowSteel,
                 borderWidth = 2.dp,
                 shadowOffsetX = 4.dp,
                 shadowOffsetY = 4.dp
@@ -21001,7 +21001,7 @@ fun RetroYearDotMatrixWidget(
             .neoBrutalistBox(
                 fillColor = Color.Black,
                 borderColor = if (is80s || isCyber) accentColor else Color.White,
-                shadowColor = NocturnaaBrutalist.ShadowDefault,
+                shadowColor = NocturnaaBrutalist.ShadowSteel,
                 borderWidth = 2.dp,
                 shadowOffsetX = 4.dp,
                 shadowOffsetY = 4.dp
